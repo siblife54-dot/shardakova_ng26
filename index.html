@@ -17,6 +17,11 @@
 
     * { box-sizing: border-box; }
     body { margin: 0; background: #240809; color: #fff0dc; font: 500 1rem/1.4 var(--body); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap;
+    }
+
     .frame {
       --section-title-size: clamp(23px, 6.55cqw, 34px);
       --main-copy-size: clamp(14px, 3.72cqw, 17px);
@@ -38,10 +43,7 @@
     .hero::before {
       position: absolute; z-index: -3; pointer-events: none; content: "";
       inset: 0 0 auto; height: 126cqw;
-      background: url("./glow-up-card-assets/hero-still-life.png") right top / 100% auto no-repeat;
-      mask-image: linear-gradient(90deg, transparent 81%, #000 97%), linear-gradient(#000 29%, transparent 42%);
-      mask-composite: intersect;
-      filter: saturate(1.19) brightness(1.14);
+      background: url("./glow-up-card-assets/rendered/hero-velvet-edge.png") right top / 100% 100% no-repeat;
     }
 
     .masthead { text-align: center; }
@@ -61,6 +63,7 @@
     .title {
       display: block; color: #ffce75;
       background: linear-gradient(#fff4c4 13%, #ffdb82 40%, #e8a037 71%, #bd751c 89%, #fac665);
+      -webkit-background-clip: text;
       background-clip: text; -webkit-text-fill-color: transparent;
       -webkit-text-stroke: .35px #f9d38c;
     }
@@ -92,25 +95,16 @@
 
     .divider::before, .divider::after { flex: 1; }
 
+    .snowflake { display: block; flex: none; width: 18px; height: 21px; }
+
     .portrait {
       position: absolute; z-index: -2;
       inset: calc(16px + clamp(53px, 14.8cqw, 71px)) 0 auto;
       margin: 0; height: auto; aspect-ratio: 1121 / 1403;
-      mask-image: url("#portrait-contour"), linear-gradient(#000 60%, #000e 64%, #0008 72%, #0003 82%, transparent 97%);
-      mask-composite: intersect;
     }
 
     .portrait img {
       display: block; width: 100%; height: auto;
-      filter: sepia(.24) saturate(1.3) contrast(1.1) brightness(1.055);
-    }
-
-    .portrait::after {
-      position: absolute; inset: 0; content: ""; pointer-events: none;
-      background:
-        linear-gradient(90deg, #f1a45970, #ec9f6050 21%, transparent 34% 72%, #b2695050 92%, #bc514461),
-        linear-gradient(180deg, transparent 61%, #b8603730 71%, #70251c7a 91%);
-      mix-blend-mode: multiply;
     }
 
     .copy {
@@ -138,8 +132,9 @@
 
     .duration-number {
       color: #f5cb86; font: italic 600 clamp(55px, 19.5cqw, 91px)/.79 var(--display);
-      font-variant-numeric: lining-nums;
     }
+
+    .duration-number svg { display: block; width: .401em; height: .79em; overflow: visible; }
 
     .results {
       display: grid; align-content: center; gap: clamp(6px, 2cqw, 10px);
@@ -190,62 +185,13 @@
       <clipPath id="style-card-contour">
         <path d="M46 300 C56 286 47 274 50 252 C49 230 54 216 55 194 C57 162 56 135 61 113 C66 87 77 69 98 56 C114 46 142 44 164 44 C173 43 191 46 195 56 C197 61 198 65 197 72 C204 82 208 95 208 109 C207 117 209 128 214 136 C218 143 225 149 224 156 C221 160 216 161 213 165 C213 170 217 174 217 179 C218 183 211 187 209 190 C209 204 203 209 192 211 L169 212 C165 223 165 234 164 242 C180 247 195 246 208 251 C222 256 227 268 228 291 C233 301 250 310 258 317 C276 329 288 337 294 356 C295 364 298 370 299 378 C304 377 305 369 309 372 C313 375 307 391 304 399 C308 402 305 410 302 415 C307 419 306 426 302 431 C303 434 302 440 298 446 C299 451 300 456 294 462 C294 467 288 472 282 477 C278 510 271 536 259 565 C257 582 269 596 280 608 C287 622 296 636 303 650 L59 650 C63 634 74 612 80 599 C87 585 91 570 94 559 C71 563 47 572 29 570 C13 569 7 560 6 544 C5 522 12 495 20 471 C27 442 31 416 37 393 C43 372 42 356 44 338 C43 323 48 311 46 300 Z"/>
       </clipPath>
-      <image id="glass-reference" href="./glow-up-card-assets/glassware-detail.png" width="720" height="1280"/>
-      <filter id="arch-edge-feather">
-        <feGaussianBlur stdDeviation="2"/>
-      </filter>
-      <mask id="program-arch-art" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="660" width="724" height="318">
-        <g fill="white" filter="url(#arch-edge-feather)">
-          <path fill="none" stroke="white" stroke-width="19" d="M5 978 Q46 897 100 854 T210 791 Q279 767 362 766 Q449 766 505 790 Q561 809 605 845 Q674 902 715 978"/>
-          <path d="M293 770 Q294 758 309 758 L317 759 Q315 743 330 746 Q334 730 347 737 Q353 721 363 727 Q371 726 376 737 Q391 731 394 746 Q409 742 408 758 Q425 754 430 767 L427 779 Q403 776 382 789 Q377 799 369 796 L362 808 L354 797 Q344 801 339 787 Q322 775 296 779Z"/>
+      <symbol id="snowflake-mark" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5v19 M8.7 4.7 12 7.3l3.3-2.6 M8.7 19.3l3.3-2.6 3.3 2.6"/>
+          <path d="M12 2.5v19 M8.7 4.7 12 7.3l3.3-2.6 M8.7 19.3l3.3-2.6 3.3 2.6" transform="rotate(60 12 12)"/>
+          <path d="M12 2.5v19 M8.7 4.7 12 7.3l3.3-2.6 M8.7 19.3l3.3-2.6 3.3 2.6" transform="rotate(120 12 12)"/>
         </g>
-      </mask>
-      <filter id="still-life-feather" x="-4%" y="-4%" width="108%" height="108%">
-        <feGaussianBlur stdDeviation="5"/>
-      </filter>
-      <filter id="glassware-feather" x="-4%" y="-4%" width="108%" height="108%">
-        <feGaussianBlur stdDeviation="2.5"/>
-      </filter>
-      <linearGradient id="still-life-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="1328" y2="1427">
-        <stop stop-color="white"/>
-        <stop offset="1" stop-color="white" stop-opacity="0"/>
-      </linearGradient>
-      <mask id="still-life-contour" maskContentUnits="objectBoundingBox" mask-type="alpha">
-        <g transform="scale(.000907441 .00070028)">
-          <path fill="url(#still-life-fade)" filter="url(#still-life-feather)" d="
-            M -20 1173
-            C 4 1170 28 1169 36 1158
-            C 41 1147 33 1111 55 1107
-            C 74 1102 110 1102 123 1110
-            C 135 1117 129 1149 139 1163
-            C 160 1176 190 1175 200 1198
-            C 211 1222 197 1249 218 1257
-            C 249 1258 252 1273 280 1278
-            C 453 1288 664 1277 778 1279
-            C 816 1280 835 1281 837 1265
-            C 837 1256 836 1245 842 1241
-            C 864 1232 958 1227 1027 1235
-            C 1041 1231 1055 1197 1122 1177
-            L 1122 1448 H -20 Z"/>
-          <g fill="white" filter="url(#glassware-feather)">
-            <path d="M49 1301 C76 1279 192 1271 261 1307 C249 1357 208 1409 149 1415 C99 1418 62 1383 49 1301Z"/>
-            <path d="M877 1309 C899 1317 915 1325 920 1342 L920 1429 H943 L943 1340 C946 1328 951 1320 962 1311Z"/>
-            <path fill="none" stroke="white" stroke-width="26" stroke-linecap="round" d="M225 1319 C267 1320 303 1332 349 1346 S420 1376 467 1386 C527 1401 572 1397 619 1409 Q667 1422 625 1440"/>
-          </g>
-        </g>
-      </mask>
-      <clipPath id="ribbon-contour">
-        <path d="M470 1116 C524 1106 560 1096 583 1074 C561 1079 538 1078 531 1067 C522 1051 547 1035 561 1041 C576 1043 581 1054 590 1057 C601 1030 617 999 636 994 C660 996 661 1021 650 1036 L621 1056 C649 1045 680 1027 692 1035 L693 1049 C671 1044 630 1065 605 1068 C624 1077 664 1096 681 1114 L674 1125 C649 1109 614 1081 597 1073 C575 1100 543 1109 495 1128 L470 1140Z"/>
-      </clipPath>
-      <clipPath id="glass-foot-contour">
-        <path d="M594 1217 H611 C609 1234 610 1241 618 1246 C626 1250 638 1252 650 1258 L648 1264 C628 1270 580 1267 558 1266 L556 1260 C572 1255 586 1253 593 1246 C599 1237 596 1227 594 1217Z"/>
-      </clipPath>
-      <filter id="gold-highlights" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 3.1 0 0 -.37"/>
-      </filter>
-      <mask id="portrait-contour" maskContentUnits="objectBoundingBox" mask-type="luminance">
-        <image href="./glow-up-portrait-matte.png" width="1" height="1" preserveAspectRatio="none"/>
-      </mask>
+      </symbol>
     </defs>
   </svg>
   <main class="frame">
@@ -263,16 +209,22 @@
             <span class="title-spark" aria-hidden="true"></span>
           </span>
         </h1>
-        <div class="divider" aria-hidden="true">❄</div>
+        <div class="divider" aria-hidden="true"><svg class="snowflake" viewBox="0 0 24 24"><use href="#snowflake-mark"/></svg></div>
       </header>
       <figure class="portrait">
-        <img src="./glow-up-card-assets/hero-photo.png" width="1121" height="1403" alt="Настя Шардакова в белой шубе">
+        <img src="./glow-up-card-assets/rendered/hero-portrait.png" width="1121" height="1403" alt="Настя Шардакова в белой шубе">
       </figure>
       <section class="copy" aria-labelledby="hero-results">
         <div class="offer-summary">
           <h2 class="duration" id="hero-results">
             <span class="duration-lead">За</span>
-            <span class="duration-number">2</span>
+            <span class="duration-number">
+              <span class="visually-hidden">2</span>
+              <svg viewBox="0 0 401 790" aria-hidden="true">
+                <!-- Cormorant Garamond's lining numeral, with the original text baseline. -->
+                <path fill="currentColor" transform="translate(0 703.3) scale(1 -1)" d="M1.28 0Q-2.72 0 -5.81 10.89Q-8.9 21.77 -5.45 27.22Q56.87 96 108.97 153.77Q161.07 211.55 200.43 263.21Q239.78 314.87 264.49 363Q289.2 411.13 297.48 459.6Q305.93 503.3 298.06 529.85Q290.2 556.4 270.65 568.05Q251.1 579.7 223.08 579.7Q176.8 579.7 144.6 552.69Q112.4 525.68 95.1 484.72Q93.38 480.28 87.15 482.28Q80.93 484.28 82.93 489Q106.3 557.38 157.48 596.69Q208.65 636 271.55 636Q318.45 636 346.31 615.05Q374.17 594.1 383.95 558.43Q393.72 522.75 386 478.3Q377.72 430.75 352.66 386Q327.6 341.25 292.99 300.04Q258.37 258.82 220.17 220.57Q181.97 182.32 146.7 148.14Q111.42 113.95 85.9 83.7Q83.35 81.87 83.99 81.37Q84.62 80.87 88.62 80.87Q159.92 80.87 205.62 83.46Q251.32 86.05 277.42 93.64Q303.52 101.22 315.35 115.22Q327.17 129.22 331.45 151.32Q332.45 156.32 338.45 155.19Q344.45 154.05 343.45 149.32L317.93 7.55Q316.65 0 307.93 0Q263.1 0 209.83 0Q156.55 0 102.55 0Q48.55 0 1.28 0Z"/>
+              </svg>
+            </span>
             <span>недели</span>
           </h2>
           <ul class="results" role="list">
@@ -298,38 +250,21 @@
       </div>
     </section>
     <img class="intro-velvet" src="./glow-up-velvet-transition.png" alt="">
-    <img class="still-life" src="./glow-up-card-assets/hero-still-life.png" width="1102" height="1428" alt="">
-    <svg class="reference-art glass-foot" viewBox="556 1221 97 46" aria-hidden="true">
-      <use href="#glass-reference" clip-path="url(#glass-foot-contour)" filter="url(#gold-highlights)"/>
-    </svg>
+    <img class="still-life" src="./glow-up-card-assets/rendered/hero-still-life.png" width="1102" height="1428" alt="">
+    <img class="reference-art glass-foot" src="./glow-up-card-assets/rendered/hero-glass-foot.png" width="194" height="92" alt="">
     <section class="program" aria-labelledby="program-title">
-      <svg class="reference-art program-arch" viewBox="0 660 724 318" aria-hidden="true">
-        <use href="#blocks-reference" mask="url(#program-arch-art)"/>
-      </svg>
+      <img class="reference-art program-arch" src="./glow-up-card-assets/rendered/program-arch.png" width="724" height="318" alt="">
       <img class="program-fur" src="./glow-up-program-fur-relief.webp" width="887" height="1774" alt="">
       <h2 class="program-title" id="program-title">И для преображения, <strong>я приготовила все,<br>что тебе нужно</strong></h2>
       <div class="program-flourish" aria-hidden="true">
-        <div class="season-divider">❄</div>
-        <svg class="reference-art program-ribbon" viewBox="485 1000 213 140">
-          <use href="#blocks-reference" clip-path="url(#ribbon-contour)" filter="url(#gold-highlights)"/>
-        </svg>
+        <div class="season-divider"><svg class="snowflake" viewBox="0 0 24 24"><use href="#snowflake-mark"/></svg></div>
+        <img class="reference-art program-ribbon" src="./glow-up-card-assets/rendered/program-ribbon.png" width="426" height="280" alt="">
       </div>
       <ul class="program-cards" role="list">
         <li class="program-card program-card-featured">
           <div class="card-art card-art-cutout">
             <svg class="card-photo card-photo-fitness" viewBox="127 124 622 1170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Настя Шардакова в бордовом спортивном комбинезоне">
-              <defs>
-                <filter id="fitness-arm-feather" x="-4%" y="-4%" width="108%" height="108%">
-                  <feGaussianBlur stdDeviation="5"/>
-                </filter>
-                <mask id="fitness-keep-original" maskUnits="userSpaceOnUse" x="0" y="0" width="852" height="1847">
-                  <rect width="852" height="1847" fill="white"/>
-                  <path fill="black" filter="url(#fitness-arm-feather)" d="M555 226 H783 V660 H531 C525 647 524 635 528 617 C535 594 537 571 536 553 C533 536 530 511 515 486 C503 465 495 439 500 424 C510 413 534 413 550 417 Z"/>
-                </mask>
-              </defs>
-              <!-- Keep the approved portrait and replace the raised arm in place. -->
-              <image href="./glow-up-card-assets/fitness-nastya-lowered-arm.webp" x="95" y="99" width="685" height="1135" preserveAspectRatio="none"/>
-              <image href="./glow-up-card-assets/fitness-nastya-burgundy.webp" width="852" height="1847" mask="url(#fitness-keep-original)"/>
+              <image href="./glow-up-card-assets/rendered/fitness-portrait.png" width="852" height="1847"/>
             </svg>
           </div>
           <div class="card-copy">
@@ -340,47 +275,7 @@
         <li class="program-card program-card-overhang">
           <div class="card-art card-art-cutout card-art-face">
             <svg class="card-photo" viewBox="17 -27 388 660" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Портрет Насти Шардаковой">
-              <defs>
-                <linearGradient id="baby-face-crown-fade" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="92">
-                  <stop offset="0" stop-color="white"/>
-                  <stop offset="1" stop-color="white" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="baby-face-base-fade" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="66">
-                  <stop offset="0" stop-color="white" stop-opacity="0"/>
-                  <stop offset="1" stop-color="white"/>
-                </linearGradient>
-                <mask id="baby-face-crown-mask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="-29" width="507" height="121">
-                  <rect y="-29" width="507" height="121" fill="url(#baby-face-crown-fade)"/>
-                </mask>
-                <mask id="baby-face-base-mask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="507" height="633">
-                  <rect width="507" height="633" fill="url(#baby-face-base-fade)"/>
-                </mask>
-                <filter id="baby-face-soft-edge">
-                  <feMorphology in="SourceAlpha" operator="erode" radius="7"/>
-                  <feGaussianBlur stdDeviation="2.5"/>
-                </filter>
-                <mask id="baby-face-photo-interior" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="507" height="633">
-                  <image href="./glow-up-card-assets/baby-face-nastya-cutout.webp" width="507" height="633" filter="url(#baby-face-soft-edge)"/>
-                </mask>
-                <filter id="baby-face-burgundy-top" filterUnits="userSpaceOnUse" x="0" y="0" width="507" height="633" color-interpolation-filters="sRGB">
-                  <!-- Isolate the magenta fabric below the face and keep its original shading. -->
-                  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -22 22 0 -.08" result="fabric-hue"/>
-                  <feFlood x="0" y="385" width="507" height="248" flood-color="white" result="fabric-area"/>
-                  <feComposite in="fabric-hue" in2="fabric-area" operator="in" result="fabric-mask"/>
-                  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 .65 0 0 0  0 0 .706 0 0  0 0 0 1 0" result="burgundy"/>
-                  <feComposite in="burgundy" in2="fabric-mask" operator="in" result="burgundy-fabric"/>
-                  <feMerge>
-                    <feMergeNode in="SourceGraphic"/>
-                    <feMergeNode in="burgundy-fabric"/>
-                  </feMerge>
-                </filter>
-              </defs>
-              <!-- Blend the reconstructed crown into the original portrait. -->
-              <image href="./glow-up-card-assets/baby-face-nastya-crown.webp" x="1.98" y="-28.32" width="480.09" height="665.14" preserveAspectRatio="none" mask="url(#baby-face-crown-mask)"/>
-              <g mask="url(#baby-face-base-mask)" filter="url(#baby-face-burgundy-top)">
-                <image href="./glow-up-card-assets/baby-face-nastya-cutout.webp" width="507" height="633"/>
-                <image href="./glow-up-card-assets/baby-face-nastya-source.webp" width="507" height="633" mask="url(#baby-face-photo-interior)"/>
-              </g>
+              <image href="./glow-up-card-assets/rendered/face-portrait.png" y="-29" width="507" height="662"/>
             </svg>
           </div>
           <div class="card-copy">
@@ -448,7 +343,7 @@
     </div>
     <section class="transformations" aria-labelledby="transformations-title">
       <header class="transformations-intro">
-        <div class="season-divider" aria-hidden="true">❄</div>
+        <div class="season-divider" aria-hidden="true"><svg class="snowflake" viewBox="0 0 24 24"><use href="#snowflake-mark"/></svg></div>
         <h2 id="transformations-title">А теперь представь <em>своё преображение…</em></h2>
         <p>Посмотри на результаты моих девочек без изнурительных тренировок и&nbsp;жёстких диет</p>
       </header>
@@ -603,7 +498,7 @@
       <header class="format-header">
         <div class="format-art format-star" aria-hidden="true"></div>
         <h2 id="format-title">Как всё будет <span>проходить?</span></h2>
-        <p class="format-art format-ribbon"><span class="format-visually-hidden">14 дней в нашей девчачьей атмосфере</span></p>
+        <p class="format-art format-ribbon"><span class="visually-hidden">14 дней в нашей девчачьей атмосфере</span></p>
       </header>
 
       <div class="format-diagram">

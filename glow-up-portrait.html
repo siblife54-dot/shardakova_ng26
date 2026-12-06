@@ -19,6 +19,7 @@
     .hero::after {
       content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 74px;
       background: url("./glow-up-card-assets/portrait-preview-velvet.png") center bottom / 100% auto no-repeat;
+      -webkit-mask-image: linear-gradient(transparent, black 45%);
       mask-image: linear-gradient(transparent, black 45%);
     }
     h1 { margin: 0; text-align: center; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
@@ -31,6 +32,7 @@
       display: block; padding: 0 .08em .06em 0; font: italic 400 clamp(58px, 17.5vw, 77px)/1 Georgia, serif;
       letter-spacing: -.065em; color: #f7d9a4;
       background: linear-gradient(125deg, #be8c51 12%, #ffeccc 31%, #cf9f60 46%, #fff1ca 60%, #e1a95c 82%);
+      -webkit-background-clip: text;
       background-clip: text; -webkit-text-fill-color: transparent; 
     }
     .jewel {

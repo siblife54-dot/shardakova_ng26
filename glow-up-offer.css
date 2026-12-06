@@ -19,6 +19,7 @@
   /* Frame the wave between the reference's annotation and the portrait. */
   background: url("./glow-up-card-assets/offer-transition-reference.png")
     64.706% 35.745% / calc(889 / 872 * 100%) auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 21%, #000 89%, transparent);
   mask-image: linear-gradient(transparent, #000 21%, #000 89%, transparent);
   pointer-events: none;
   content: "";
@@ -73,6 +74,7 @@
   letter-spacing: -.036em;
   white-space: nowrap;
   background: linear-gradient(#fff5ca 21%, #ffdb86 45%, #e79c35 72%, #bb701b 94%);
+  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: .22px #ffd987;

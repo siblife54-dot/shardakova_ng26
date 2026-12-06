@@ -31,6 +31,7 @@
 }
 
 .glow-offer + .glow-gifts .gifts-art {
+  -webkit-mask-image: linear-gradient(transparent, #000 1.4%);
   mask-image: linear-gradient(transparent, #000 1.4%);
 }
 

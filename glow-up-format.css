@@ -9,6 +9,7 @@
   aspect-ratio: 258 / 217;
   background: url("./glow-up-journey-velvet.webp")
     right 86.67% / calc(960 / 258 * 100%) auto no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse at 94% 60%, #000 15%, transparent 70%);
   mask-image: radial-gradient(ellipse at 94% 60%, #000 15%, transparent 70%);
   mix-blend-mode: lighten;
   opacity: .48;
@@ -21,16 +22,7 @@
   z-index: -1;
   inset: auto 0 -28.27cqw;
   aspect-ratio: 764 / 295;
-  /* The taller crop lets the side folds begin above the section boundary. */
-  background: url("./glow-up-card-assets/format-transition-reference.png")
-    70% 57.947% / calc(794 / 764 * 100%) auto no-repeat;
-  /* Keep the baked-in button out of the art while retaining the side folds. */
-  mask-image:
-    linear-gradient(transparent, #000 19%, #000 93%, transparent),
-    radial-gradient(ellipse 44% 17.6% at 50% 100%, transparent 71%, #000),
-    linear-gradient(90deg, #000 8%, transparent 24% 76%, #000 92%),
-    linear-gradient(transparent 27%, #000 39%);
-  mask-composite: intersect, intersect, add;
+  background: url("./glow-up-card-assets/rendered/format-transition.png") center / 100% 100% no-repeat;
   pointer-events: none;
   content: "";
 }
@@ -74,6 +66,7 @@
   --art-w: 264;
   --art-h: 273;
   left: 0;
+  -webkit-mask-image: radial-gradient(ellipse at top left, #000 26%, transparent 72%);
   mask-image: radial-gradient(ellipse at top left, #000 26%, transparent 72%);
 }
 
@@ -83,6 +76,7 @@
   --art-w: 247;
   --art-h: 246;
   right: 0;
+  -webkit-mask-image: radial-gradient(ellipse at top right, #000 28%, transparent 72%);
   mask-image: radial-gradient(ellipse at top right, #000 28%, transparent 72%);
 }
 
@@ -93,6 +87,7 @@
   --art-h: 56;
   width: 37.5%;
   margin: 0 auto 1cqw;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent);
   mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent);
   mix-blend-mode: darken;
 }
@@ -116,34 +111,28 @@
   --art-h: 153;
   width: 88%;
   margin: -1cqw auto 0;
+  -webkit-clip-path: polygon(
+    0 100%, 0 75%, 7% 29%, 12% 17%, 30% 18%, 51% 25%, 86% 17%, 95% 22%, 100% 0,
+    100% 31%, 96% 69%, 92% 87%, 86% 94%, 54% 91%, 22% 96%, 5% 80%
+  );
   clip-path: polygon(
     0 100%, 0 75%, 7% 29%, 12% 17%, 30% 18%, 51% 25%, 86% 17%, 95% 22%, 100% 0,
     100% 31%, 96% 69%, 92% 87%, 86% 94%, 54% 91%, 22% 96%, 5% 80%
   );
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 92%, transparent);
   mask-image: linear-gradient(transparent, #000 9%, #000 92%, transparent);
 }
 
 .format-diagram { position: relative; }
 
 .format-clock {
-  --art-x: 280;
-  --art-y: 412;
-  --art-w: 640;
-  --art-h: 596;
   position: absolute;
   top: 49%;
   left: 50%;
   width: 56%;
+  aspect-ratio: 640 / 596;
   transform: translate(-50%, -50%);
-  clip-path: polygon(
-    18% 0, 83% 0, 94% 13%, 94% 39%, 100% 42%, 100% 57%, 89% 64%,
-    89% 91%, 83% 100%, 16% 100%, 4% 91%, 4% 63%, 0 56%, 0 42%,
-    8% 37%, 8% 11%
-  );
-  mask-image:
-    linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent),
-    linear-gradient(transparent, #000 6%, #000 88%, transparent);
-  mask-composite: intersect;
+  background: url("./glow-up-card-assets/rendered/format-clock.png") center / 100% 100% no-repeat;
 }
 
 .format-details {
@@ -179,6 +168,7 @@
   display: block;
   width: clamp(24px, 7.4cqw, 36px);
   margin-inline: auto;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 80%, transparent);
   mask-image: radial-gradient(ellipse closest-side, #000 80%, transparent);
   mix-blend-mode: darken;
 }
@@ -203,13 +193,4 @@
   margin-top: .13em;
   color: #74442e;
   font-size: .67em;
-}
-
-.format-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
