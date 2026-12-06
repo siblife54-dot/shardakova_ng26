@@ -1,0 +1,310 @@
+.frame {
+  --transformations-seam: #310609;
+  --format-seam: #2d070a;
+}
+
+.program::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 19cqw;
+  background: linear-gradient(transparent, var(--transformations-seam));
+  pointer-events: none;
+  content: "";
+}
+
+.transformations {
+  --comparison-gutter: clamp(16px, 5.4cqw, 26px);
+  --comparison-gap: clamp(9px, 2.8cqw, 13px);
+  --comparison-corner: clamp(16px, 4.8cqw, 23px);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(40px, 13cqw, 64px) 0 1.5cqw;
+  background:
+    linear-gradient(var(--transformations-seam), transparent 16cqw, #33070b 31%, #3b0a0c 78%, var(--format-seam)),
+    #33070b url("./glow-up-journey-velvet.webp") center top / 100% auto no-repeat;
+}
+
+.transformations-intro,
+.transformations-footer {
+  margin-inline: var(--comparison-gutter);
+  text-align: center;
+}
+
+.transformations-intro .season-divider {
+  width: min(57%, 240px);
+  margin: 0 auto clamp(16px, 5cqw, 24px);
+}
+
+.transformations h2 {
+  margin: 0;
+  color: #fff3df;
+  font: 400 var(--section-title-size)/1.1 Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+.transformations h2 em {
+  display: block;
+  margin-top: .13em;
+  color: #fbd08d;
+  font: italic 600 1.28em/.96 var(--display);
+}
+
+.transformations-intro p {
+  max-width: 35ch;
+  margin: 16px auto 0;
+  color: #fff2df;
+  font: 400 var(--main-copy-size)/1.5 "Montserrat", var(--body);
+  text-wrap: balance;
+}
+
+.comparison { margin-top: clamp(22px, 7cqw, 34px); }
+
+.comparison-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 var(--comparison-gutter) 8px;
+}
+
+.comparison-header h3 {
+  margin: 0;
+  color: #ffebcc;
+  font: 700 clamp(19px, 5.35cqw, 26px)/1.12 var(--display);
+  text-wrap: balance;
+}
+
+.comparison-controls:not([hidden]) {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+.comparison-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffe4ab;
+  cursor: pointer;
+}
+
+.comparison-controls button::before,
+.comparison-controls button::after { grid-area: 1 / 1; content: ""; }
+
+.comparison-controls button::before {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e5b678a6;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #7a3226, #410c10);
+  box-shadow: inset 0 1px 3px #ffd49536;
+}
+
+.comparison-controls button::after {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateX(-1px) rotate(45deg);
+}
+
+.comparison-controls button:first-child::after {
+  transform: translateX(1px) rotate(225deg);
+}
+
+.comparison-controls button:disabled {
+  opacity: .46;
+  cursor: default;
+}
+
+.comparison-controls button:not(:disabled):hover::before {
+  background: #80362b;
+}
+
+.comparison-controls button:focus-visible,
+.comparison-track:focus-visible,
+.comparison-expand:focus-visible,
+.comparison-close:focus-visible {
+  outline: 2px solid #ffe6be;
+  outline-offset: -2px;
+}
+
+.comparison-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% - clamp(12px, 4cqw, 20px));
+  gap: var(--comparison-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin: 0;
+  padding: 2px var(--comparison-gutter) 10px;
+  list-style: none;
+  scroll-padding-inline: var(--comparison-gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #b87e4c #3e0c0e;
+  scrollbar-width: thin;
+}
+
+.comparison-track:has(> :only-child) { grid-auto-columns: 100%; }
+.comparison:has(.comparison-controls:not([hidden])) .comparison-track { scrollbar-width: none; }
+
+.comparison-slide {
+  min-width: 0;
+  padding: clamp(6px, 2.2cqw, 10px);
+  border: 1px solid transparent;
+  border-radius: var(--comparison-corner);
+  background:
+    linear-gradient(145deg, #ffecd2, #c18a57 78%, #a66a42) padding-box,
+    linear-gradient(132deg, #ffefc3, #a76b35 32%, #f6d79d 67%, #c0884f) border-box;
+  box-shadow: 0 5px 10px #2004057a;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.comparison-expand {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #e7cdb5;
+  cursor: zoom-in;
+}
+
+.comparison-expand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#face-comparisons .comparison-expand { background: #fff; }
+
+.comparison-zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid #fff4dc;
+  border-radius: 50%;
+  background: #fff0dc;
+  color: #651d17;
+  box-shadow: 0 2px 6px #27070842;
+}
+
+.comparison-zoom::before {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 6px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 6px no-repeat;
+  transform: translate(-2px, -2px);
+  content: "";
+}
+
+.comparison-zoom::after {
+  position: absolute;
+  inset: 64% auto auto 62%;
+  width: 7px;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  content: "";
+}
+
+.comparison-toolbar {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 2.5cqw, 12px);
+  margin: -2px var(--comparison-gutter) 0;
+  color: #ffe4c2;
+  font: 400 clamp(11px, 3cqw, 14px)/1.3 "Montserrat", var(--body);
+}
+
+.comparison-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-hint { color: #e8c2a8; }
+.comparison-toolbar .comparison-controls { margin-inline-start: auto; }
+
+.comparison-dialog {
+  width: max-content;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 8px;
+  border: 1px solid #e5b678;
+  border-radius: 16px;
+  background: #39100f;
+  color: #ffebcc;
+}
+
+.comparison-dialog::backdrop { background: #180406e8; }
+body:has(.comparison-dialog[open]) { overflow: hidden; }
+
+.comparison-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 4px;
+}
+
+.comparison-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #e5b678a6;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 400 28px/1 var(--body);
+  cursor: pointer;
+}
+
+.comparison-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(calc(100vw - 42px), 1100px);
+  max-height: calc(100vh - 94px);
+  max-height: calc(100dvh - 94px);
+}
+
+.transformations-footer {
+  margin-top: clamp(22px, 7.5cqw, 36px);
+}
+
+.transformations-footer::before {
+  display: block;
+  width: 58%;
+  height: 1px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, transparent, #e8b959, transparent);
+  content: "";
+}
+
+.transformations-footer p {
+  margin: 0 auto 17px;
+  max-width: 30ch;
+  color: #ffebcc;
+  font: italic 600 clamp(21px, 6cqw, 28px)/1.13 var(--display);
+  text-wrap: balance;
+}
+
+@media (forced-colors: active) {
+  .comparison-slide,
+  .comparison-controls button::before { border-color: ButtonText; }
+}

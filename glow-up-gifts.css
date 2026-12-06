@@ -1,0 +1,99 @@
+.glow-gifts {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 941 / 1672;
+  background: #fae3cf;
+  color: #5a0b0b;
+  text-align: center;
+}
+
+.glow-offer + .glow-gifts {
+  background: linear-gradient(#560306 3cqw, #fae3cf 6cqw);
+}
+
+.glow-offer + .glow-gifts::before {
+  position: absolute;
+  z-index: -2;
+  inset: -1px 0 auto;
+  height: calc(3cqw + 1px);
+  background: url("./glow-up-card-assets/offer-nastya-velvet.png") center bottom / 100% auto no-repeat;
+  transform: scaleY(-1);
+  content: "";
+}
+
+.gifts-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glow-offer + .glow-gifts .gifts-art {
+  mask-image: linear-gradient(transparent, #000 1.4%);
+}
+
+.gifts-heading {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.gifts-heading-main,
+.gifts-heading-ribbon,
+.gifts-intro,
+.gifts-invitation,
+.gifts-outro {
+  position: absolute;
+  inset-inline: 5%;
+  margin: 0;
+}
+
+.gifts-heading-main {
+  top: 8.67%;
+  font: 700 clamp(18px, 6.1cqw, 30px)/1.02 Georgia, "Times New Roman", serif;
+  letter-spacing: .035em;
+}
+
+.gifts-heading-ribbon {
+  top: 19.55%;
+  transform: translateY(-50%);
+  color: #fff0d4;
+  font: italic 800 clamp(18px, 6.85cqw, 33px)/1 var(--body);
+  letter-spacing: .013em;
+}
+
+.gifts-intro {
+  top: 24.7%;
+  font: 700 clamp(10.5px, 3.52cqw, 17px)/1.32 var(--body);
+}
+
+.gifts-intro mark {
+  padding: .01em .32em .08em;
+  border-radius: 100px;
+  background: linear-gradient(112deg, #ffe296, #ffae34);
+  color: inherit;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gifts-invitation {
+  top: 76.45%;
+  font: 800 clamp(15px, 5.22cqw, 25.1px)/1.07 var(--body);
+}
+
+.gifts-invitation strong {
+  display: block;
+  margin-top: .06em;
+  color: #ac0711;
+  font-size: 1.2em;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.gifts-outro {
+  top: 86.94%;
+  font: italic 600 clamp(14px, 5.05cqw, 24.3px)/1.12 var(--display);
+}
