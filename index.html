@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#350e10">
   <title>Экспресс GLOW UP</title>
+  <link rel="icon" href="data:,">
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,700;1,500;1,600&family=Manrope:wght@400;500;700;800&family=Montserrat:wght@400;700&display=swap");
 
@@ -37,7 +38,7 @@
     .hero::before {
       position: absolute; z-index: -3; pointer-events: none; content: "";
       inset: 0 0 auto; height: 126cqw;
-      background: url("../Материалы заказа/Референс шапки — финальный.png") right top / 100% auto no-repeat;
+      background: url("./glow-up-card-assets/hero-still-life.png") right top / 100% auto no-repeat;
       mask-image: linear-gradient(90deg, transparent 81%, #000 97%), linear-gradient(#000 29%, transparent 42%);
       mask-composite: intersect;
       filter: saturate(1.19) brightness(1.14);
@@ -185,11 +186,11 @@
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position: absolute">
     <defs>
-      <image id="blocks-reference" href="../Материалы заказа/Референс блоков 2 и 3.png" width="724" height="2172"/>
+      <image id="blocks-reference" href="./glow-up-card-assets/program-decor.png" width="724" height="2172"/>
       <clipPath id="style-card-contour">
         <path d="M46 300 C56 286 47 274 50 252 C49 230 54 216 55 194 C57 162 56 135 61 113 C66 87 77 69 98 56 C114 46 142 44 164 44 C173 43 191 46 195 56 C197 61 198 65 197 72 C204 82 208 95 208 109 C207 117 209 128 214 136 C218 143 225 149 224 156 C221 160 216 161 213 165 C213 170 217 174 217 179 C218 183 211 187 209 190 C209 204 203 209 192 211 L169 212 C165 223 165 234 164 242 C180 247 195 246 208 251 C222 256 227 268 228 291 C233 301 250 310 258 317 C276 329 288 337 294 356 C295 364 298 370 299 378 C304 377 305 369 309 372 C313 375 307 391 304 399 C308 402 305 410 302 415 C307 419 306 426 302 431 C303 434 302 440 298 446 C299 451 300 456 294 462 C294 467 288 472 282 477 C278 510 271 536 259 565 C257 582 269 596 280 608 C287 622 296 636 303 650 L59 650 C63 634 74 612 80 599 C87 585 91 570 94 559 C71 563 47 572 29 570 C13 569 7 560 6 544 C5 522 12 495 20 471 C27 442 31 416 37 393 C43 372 42 356 44 338 C43 323 48 311 46 300 Z"/>
       </clipPath>
-      <image id="glass-reference" href="../Материалы заказа/Референс нижнего декора.png" width="720" height="1280"/>
+      <image id="glass-reference" href="./glow-up-card-assets/glassware-detail.png" width="720" height="1280"/>
       <filter id="arch-edge-feather">
         <feGaussianBlur stdDeviation="2"/>
       </filter>
@@ -265,7 +266,7 @@
         <div class="divider" aria-hidden="true">❄</div>
       </header>
       <figure class="portrait">
-        <img src="../Материалы заказа/Фото/photo-01.png" width="1121" height="1403" alt="Настя Шардакова в белой шубе">
+        <img src="./glow-up-card-assets/hero-photo.png" width="1121" height="1403" alt="Настя Шардакова в белой шубе">
       </figure>
       <section class="copy" aria-labelledby="hero-results">
         <div class="offer-summary">
@@ -297,7 +298,7 @@
       </div>
     </section>
     <img class="intro-velvet" src="./glow-up-velvet-transition.png" alt="">
-    <img class="still-life" src="../Материалы заказа/Референс шапки — финальный.png" width="1102" height="1428" alt="">
+    <img class="still-life" src="./glow-up-card-assets/hero-still-life.png" width="1102" height="1428" alt="">
     <svg class="reference-art glass-foot" viewBox="556 1221 97 46" aria-hidden="true">
       <use href="#glass-reference" clip-path="url(#glass-foot-contour)" filter="url(#gold-highlights)"/>
     </svg>
