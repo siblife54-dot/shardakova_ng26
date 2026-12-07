@@ -113,7 +113,7 @@
 
 .offer-cta.cta {
   position: absolute;
-  inset: 64% auto auto 45%;
+  inset: 65.7% auto auto 45%;
   transform: translateY(-50%);
   width: 49%;
   min-height: 0;
@@ -138,7 +138,7 @@
 .offer-cta:hover { filter: brightness(1.05); }
 
 .offer-outro {
-  top: 70.7%;
+  top: 72%;
   font: italic 600 clamp(12px, 3.64cqw, 17.5px)/1.05 var(--display);
 }
 
