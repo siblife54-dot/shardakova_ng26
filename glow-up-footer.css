@@ -1,0 +1,79 @@
+.site-footer {
+  position: relative;
+  /* Cover the gift artwork's subpixel edge in WebKit. */
+  margin-top: -1px;
+  padding: 33px clamp(18px, 6vw, 32px) 25px;
+  /* The first layer continues the lower edge of the gift artwork. */
+  background:
+    url("./glow-up-card-assets/gifts-footer-edge.webp") center top / 100% auto no-repeat,
+    linear-gradient(180deg, transparent, #24080940 23%, #240809a6 70%, #240809),
+    #240809 url("./glow-up-velvet-transition.png") center / 100% 100% no-repeat;
+  color: #ffe8cb;
+  text-align: center;
+}
+
+.footer-support h2 {
+  margin: 0;
+  font: italic 600 clamp(28px, 8cqw, 36px)/1.05 var(--display);
+}
+
+.footer-support p {
+  max-width: 32ch;
+  margin: 8px auto 16px;
+  font-size: clamp(14px, 3.6cqw, 16px);
+  text-wrap: balance;
+}
+
+.footer-support .footer-support-link {
+  width: auto;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-color: #dbad73;
+  background: linear-gradient(115deg, #723529, #4c1c19);
+  box-shadow: none;
+  color: #ffe7b9;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-support-link:hover {
+  filter: brightness(1.15);
+}
+
+.footer-legal {
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid #d69a6140;
+  color: #e4c4ae;
+  font-size: 12px;
+}
+
+.footer-owner {
+  margin: 0 0 6px;
+  color: #ffe8cb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-registration,
+.footer-documents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+}
+
+.footer-documents {
+  margin-top: 9px;
+}
+
+.footer-documents a {
+  padding-block: 4px;
+  color: #f3cf96;
+  text-underline-offset: .23em;
+}
+
+.footer-documents a:hover {
+  color: #fff0d6;
+}
