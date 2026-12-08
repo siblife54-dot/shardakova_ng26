@@ -1,11 +1,11 @@
 .site-footer {
   position: relative;
-  /* Cover the gift artwork's subpixel edge in WebKit. */
+  /* Cover the offer artwork's subpixel edge in WebKit. */
   margin-top: -1px;
   padding: 33px clamp(18px, 6vw, 32px) 25px;
-  /* The first layer continues the lower edge of the gift artwork. */
+  /* The first layer continues the lower edge of the offer artwork. */
   background:
-    url("./glow-up-card-assets/gifts-footer-edge.webp") center top / 100% auto no-repeat,
+    url("./glow-up-card-assets/offer-footer-edge.webp") center top / 100% auto no-repeat,
     linear-gradient(180deg, transparent, #24080940 23%, #240809a6 70%, #240809),
     #240809 url("./glow-up-velvet-transition.png") center / 100% 100% no-repeat;
   color: #ffe8cb;

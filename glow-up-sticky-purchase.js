@@ -1,18 +1,19 @@
 const purchasePanel = document.querySelector(".sticky-purchase");
-const purchaseLink = purchasePanel.querySelector(".sticky-purchase__button");
 const secondBlock = document.querySelector(".journey");
-const offerPurchaseLink = document.querySelector(".offer-cta");
+const inPagePurchaseLinks = [...document.querySelectorAll(".offer-cta, .gifts-cta")];
 const mobileScreen = matchMedia("(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 480px) and (max-width: 1024px)");
 const visualViewport = window.visualViewport;
 
 function updatePurchasePanel() {
   const top = visualViewport?.offsetTop ?? 0;
   const bottom = top + (visualViewport?.height ?? window.innerHeight);
-  const offer = offerPurchaseLink.getBoundingClientRect();
   const visible = mobileScreen.matches
     && window.scrollY > 0
     && secondBlock.getBoundingClientRect().top <= bottom
-    && (offer.bottom <= top || offer.top >= bottom);
+    && inPagePurchaseLinks.every(link => {
+      const button = link.getBoundingClientRect();
+      return button.bottom <= top || button.top >= bottom;
+    });
 
   purchasePanel.classList.toggle("is-visible", visible);
   purchasePanel.toggleAttribute("inert", !visible);
@@ -46,25 +47,28 @@ new ResizeObserver(reservePurchaseSpace).observe(purchasePanel, { box: "border-b
 reservePurchaseSpace();
 updatePurchasePanel();
 
-let checkoutTimer;
-purchaseLink.addEventListener("click", (event) => {
-  if (event.defaultPrevented || typeof window.ym !== "function") return;
+for (const purchaseLink of document.querySelectorAll("[data-purchase-goal]")) {
+  let checkoutTimer;
+  purchaseLink.addEventListener("click", (event) => {
+    if (event.defaultPrevented || typeof window.ym !== "function") return;
+    const goal = purchaseLink.dataset.purchaseGoal;
 
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-    window.ym(114925958, "reachGoal", "sticky_purchase_click");
-    return;
-  }
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      window.ym(114925958, "reachGoal", goal);
+      return;
+    }
 
-  event.preventDefault();
-  if (checkoutTimer !== undefined) return;
+    event.preventDefault();
+    if (checkoutTimer !== undefined) return;
 
-  const openCheckout = () => {
-    if (checkoutTimer === undefined) return;
-    clearTimeout(checkoutTimer);
-    checkoutTimer = undefined;
-    window.location.assign(purchaseLink.href);
-  };
+    const openCheckout = () => {
+      if (checkoutTimer === undefined) return;
+      clearTimeout(checkoutTimer);
+      checkoutTimer = undefined;
+      window.location.assign(purchaseLink.href);
+    };
 
-  checkoutTimer = setTimeout(openCheckout, 300);
-  window.ym(114925958, "reachGoal", "sticky_purchase_click", {}, openCheckout);
-});
+    checkoutTimer = setTimeout(openCheckout, 300);
+    window.ym(114925958, "reachGoal", goal, {}, openCheckout);
+  });
+}

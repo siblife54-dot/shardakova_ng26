@@ -1,6 +1,6 @@
 .frame {
   --transformations-seam: #310609;
-  --format-seam: #2d070a;
+  --gifts-seam: #2d070a;
 }
 
 .program::after {
@@ -21,7 +21,7 @@
   isolation: isolate;
   padding: clamp(40px, 13cqw, 64px) 0 1.5cqw;
   background:
-    linear-gradient(var(--transformations-seam), transparent 16cqw, #33070b 31%, #3b0a0c 78%, var(--format-seam)),
+    linear-gradient(var(--transformations-seam), transparent 16cqw, #33070b 31%, #3b0a0c 78%, var(--gifts-seam)),
     #33070b url("./glow-up-journey-velvet.webp") center top / 100% auto no-repeat;
 }
 

@@ -1,7 +1,5 @@
 .frame { --offer-seam-overlap: 15.25cqw; }
 
-.glow-format:has(+ .glow-offer) { padding-bottom: var(--offer-seam-overlap); }
-
 .glow-offer {
   position: relative;
   isolation: isolate;

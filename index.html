@@ -185,12 +185,12 @@
   </style>
   <link rel="stylesheet" href="./glow-up-program.css">
   <link rel="stylesheet" href="./glow-up-transformations.css">
-  <link rel="stylesheet" href="./glow-up-format.css">
   <link rel="stylesheet" href="./glow-up-offer.css">
   <link rel="stylesheet" href="./glow-up-gifts.css">
   <link rel="stylesheet" href="./glow-up-footer.css">
   <link rel="stylesheet" href="./glow-up-sticky-purchase.css">
   <script src="./glow-up-transformations.js" defer></script>
+  <script src="./glow-up-fortune.js" defer></script>
   <script src="./glow-up-sticky-purchase.js" defer></script>
 </head>
 <body>
@@ -506,54 +506,69 @@
       </footer>
     </section>
 
-    <section class="glow-format" aria-labelledby="format-title">
-      <div class="format-art format-satin-left" aria-hidden="true"></div>
-      <div class="format-art format-satin-right" aria-hidden="true"></div>
-      <header class="format-header">
-        <div class="format-art format-star" aria-hidden="true"></div>
-        <h2 id="format-title">Как всё будет <span>проходить?</span></h2>
-        <p class="format-art format-ribbon"><span class="visually-hidden">14 дней в нашей девчачьей атмосфере</span></p>
-      </header>
+    <section class="glow-gifts" id="holiday-gifts" aria-labelledby="gifts-title">
+      <div class="gifts-divider gifts-divider--top" aria-hidden="true"><span>✦</span></div>
+      <h2 class="gifts-heading" id="gifts-title">
+        Подарки для первых
+        <span><em data-fortune-limit>200</em> участниц</span>
+      </h2>
+      <p class="gifts-intro">После покупки крути беспроигрышное колесо фортуны</p>
 
-      <div class="format-diagram">
-        <div class="format-art format-clock" aria-hidden="true"></div>
-        <ul class="format-details" role="list">
+      <div class="gifts-counter" role="group" aria-label="Участницы клуба и оставшиеся подарки">
+        <div class="gifts-totals">
+          <p><strong data-fortune-joined>76</strong><span>уже в клубе</span></p>
+          <p><strong data-fortune-remaining>124</strong><span data-fortune-remaining-label>подарка осталось</span></p>
+        </div>
+        <div class="gifts-progress">
+          <progress class="visually-hidden" aria-label="Распределено подарков" max="200" value="76"></progress>
+          <span class="gifts-progress-fill" aria-hidden="true"></span>
+          <span class="gifts-progress-text" aria-hidden="true">76 из 200</span>
+        </div>
+      </div>
+
+      <p class="gifts-invitation">
+        Стань одной из первых <span data-fortune-limit>200</span> участниц<br>
+        и получи <strong>гарантированный подарок!</strong>
+      </p>
+      <p class="gifts-sold-out" hidden>Все <span data-fortune-limit>200</span> подарков распределены.</p>
+
+      <div class="gifts-prizes">
+        <img class="gifts-wheel" src="./glow-up-card-assets/fortune-wheel.webp"
+          alt="Красно-золотое колесо фортуны" width="558" height="568" loading="lazy" decoding="async">
+        <ul class="gifts-prize-list" role="list">
           <li>
-            <span class="format-art format-icon format-icon-workout" aria-hidden="true"></span>
-            <strong>Ежедневные тренировки</strong>
-            <span>по 15 минут</span>
+            <span class="gifts-certificate gifts-certificate--letu">ЛЭТУАЛЬ</span>
+            <span>Сертификаты на&nbsp;<b>500 и&nbsp;1&nbsp;000&nbsp;₽</b></span>
           </li>
           <li>
-            <span class="format-art format-icon format-icon-face" aria-hidden="true"></span>
-            <strong>Зарядки<br>для лица</strong>
-            <span>от отеков</span>
+            <span class="gifts-certificate gifts-certificate--apple">Золотое<br>Яблоко</span>
+            <span>Сертификаты на&nbsp;<b>500 и&nbsp;1&nbsp;000&nbsp;₽</b></span>
           </li>
           <li>
-            <span class="format-art format-icon format-icon-support" aria-hidden="true"></span>
-            <strong>Моя<br>поддержка</strong>
-            <span>каждый день</span>
+            <svg class="gifts-prize-icon" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M5 26V5a2 2 0 0 1 2-2h26a2 2 0 0 1 2 2v21M2 26h36l-3 4H5z"/>
+              <path fill="currentColor" d="m18 10 8 5-8 5z"/>
+            </svg>
+            <span>Бесплатный доступ к&nbsp;каналу с&nbsp;рационами</span>
           </li>
           <li>
-            <span class="format-art format-icon format-icon-recipes" aria-hidden="true"></span>
-            <strong>Готовые рецепты</strong>
-            <span>под ваш КБЖУ</span>
-          </li>
-          <li>
-            <span class="format-art format-icon format-icon-chat" aria-hidden="true"></span>
-            <strong>Уютный<br>женский<br>чатик</strong>
-          </li>
-          <li>
-            <span class="format-art format-icon format-icon-app" aria-hidden="true"></span>
-            <strong>Мини-<wbr>приложение</strong>
-            <span>с трекером прогресса, чек-листом и подсчётом калорий</span>
+            <svg class="gifts-prize-icon" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 6h30a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8V8a2 2 0 0 1 2-2zM15 22l10-12"/>
+              <circle cx="15" cy="12" r="2"/><circle cx="25" cy="20" r="2"/>
+            </svg>
+            <span>Большие скидки на&nbsp;другие тренировки</span>
           </li>
         </ul>
       </div>
 
-      <footer class="format-outro">
-        <p>Всё продумано за тебя.</p>
-        <p>Тебе остаётся наслаждаться процессом!</p>
-      </footer>
+      <div class="gifts-divider" aria-hidden="true"><span>✦</span></div>
+      <a class="cta gifts-cta" href="https://shardakovaclub.ru/glow_up" data-purchase-goal="fortune_purchase_click">
+        <svg class="gifts-cta-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13h24v6H4zM6 19v10h20V19M16 29V13M16 13H9a3 3 0 0 1 0-6c3 0 5 3 7 6zm0 0h7a3 3 0 0 0 0-6c-3 0-5 3-7 6z"/>
+        </svg>
+        <span class="gifts-cta-text">Вступить в клуб <span>и крутить колесо</span></span>
+        <span class="gifts-cta-arrow" aria-hidden="true">→</span>
+      </a>
     </section>
 
     <section class="glow-offer" id="club-offer" aria-labelledby="offer-title">
@@ -570,23 +585,6 @@
       </p>
       <a class="cta offer-cta" href="https://shardakovaclub.ru/glow_up">Вступить в клуб</a>
       <p class="offer-outro">Начни красивую жизнь <strong>прямо сейчас <span aria-hidden="true">❤️</span></strong></p>
-    </section>
-
-    <section class="glow-gifts" id="holiday-gifts" aria-labelledby="gifts-title">
-      <h2 class="gifts-heading" id="gifts-title">
-        <span class="gifts-heading-main">И какой<br>Новый год</span>
-        <span class="gifts-heading-ribbon">без подарков?</span>
-      </h2>
-      <p class="gifts-intro">
-        Для участниц я подготовила<br>
-        новогоднее <mark>«колесо фортуны»</mark><br>
-        с приятными сюрпризами
-      </p>
-      <img class="gifts-art" src="./glow-up-card-assets/gifts-wheel-polished.png"
-        alt="Новогоднее колесо фортуны с золотым ободом, красным бантом и подарками" width="941" height="1672"
-        loading="lazy" decoding="async">
-      <p class="gifts-invitation">Крути колесо после покупки <strong>и лови свой подарок!</strong></p>
-      <p class="gifts-outro">Пусть чудеса начнутся уже сейчас</p>
     </section>
   </main>
   <footer class="frame site-footer">
@@ -613,7 +611,7 @@
       <strong>2&#8239;490&nbsp;₽</strong>
       <span>За все 14 дней</span>
     </p>
-    <a class="cta sticky-purchase__button" href="https://shardakovaclub.ru/glow_up">Присоединиться</a>
+    <a class="cta sticky-purchase__button" href="https://shardakovaclub.ru/glow_up" data-purchase-goal="sticky_purchase_click">Присоединиться</a>
   </aside>
 </body>
 </html>
