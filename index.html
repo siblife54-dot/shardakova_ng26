@@ -156,6 +156,11 @@
 
     .wish::before { display: block; width: 73%; margin: 0 auto 6px; box-shadow: 0 0 8px #fdb05c88; }
 
+    .hero-start {
+      display: inline-flex; align-items: center; min-height: 48px;
+      color: #ffdfa5; font: 700 clamp(18px, 4.7cqw, 22px)/1.15 var(--body);
+    }
+
     .cta {
       display: inline-flex; align-items: center; justify-content: center;
       width: min(82%, 306px); min-height: 48px; padding: 10px 15px; border-radius: 100px;
@@ -184,7 +189,9 @@
   <link rel="stylesheet" href="./glow-up-offer.css">
   <link rel="stylesheet" href="./glow-up-gifts.css">
   <link rel="stylesheet" href="./glow-up-footer.css">
+  <link rel="stylesheet" href="./glow-up-sticky-purchase.css">
   <script src="./glow-up-transformations.js" defer></script>
+  <script src="./glow-up-sticky-purchase.js" defer></script>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/114925958" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -244,7 +251,7 @@
           </ul>
         </div>
         <p class="wish">И правильно загаданные желания&nbsp;<span aria-hidden="true">✦</span></p>
-        <a class="cta" href="#club-offer">Хочу преобразиться</a>
+        <time class="hero-start" datetime="2026-12-14">Старт 14 декабря</time>
       </section>
     </section>
     <section class="journey" aria-labelledby="journey-title">
@@ -261,10 +268,8 @@
     <img class="intro-velvet" src="./glow-up-velvet-transition.png" alt="">
     <img class="still-life" src="./glow-up-card-assets/rendered/hero-still-life.png" width="1102" height="1428" alt="">
     <img class="reference-art glass-foot" src="./glow-up-card-assets/rendered/hero-glass-foot.png" width="194" height="92" alt="">
-    <section class="program" aria-labelledby="program-title">
-      <img class="reference-art program-arch" src="./glow-up-card-assets/rendered/program-arch.png" width="724" height="318" alt="">
+    <section class="program" aria-label="Программа GLOW UP">
       <img class="program-fur" src="./glow-up-program-fur-relief.webp" width="887" height="1774" alt="">
-      <h2 class="program-title" id="program-title">И для преображения, <strong>я приготовила все,<br>что тебе нужно</strong></h2>
       <div class="program-flourish" aria-hidden="true">
         <div class="season-divider"><svg class="snowflake" viewBox="0 0 24 24"><use href="#snowflake-mark"/></svg></div>
         <img class="reference-art program-ribbon" src="./glow-up-card-assets/rendered/program-ribbon.png" width="426" height="280" alt="">
@@ -603,5 +608,12 @@
       </nav>
     </div>
   </footer>
+  <aside class="sticky-purchase" aria-label="Участие в GLOW UP" inert>
+    <p class="sticky-purchase__price">
+      <strong>2&#8239;490&nbsp;₽</strong>
+      <span>За все 14 дней</span>
+    </p>
+    <a class="cta sticky-purchase__button" href="https://shardakovaclub.ru/glow_up">Присоединиться</a>
+  </aside>
 </body>
 </html>
