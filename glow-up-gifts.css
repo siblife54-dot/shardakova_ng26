@@ -102,7 +102,7 @@
 .gifts-totals p span { display: block; margin-top: 4px; }
 
 .gifts-progress {
-  --fortune-progress: 38%;
+  --fortune-progress: 51%;
   position: relative;
   display: grid;
   place-items: center;
@@ -117,6 +117,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--fortune-progress);
+  overflow: hidden;
   border-radius: inherit;
   background: linear-gradient(155deg, #a41423, #c41526 48%, #72030d);
   box-shadow: inset 0 1px 1px #ffc1b293;
@@ -264,6 +265,16 @@
     animation: gifts-fill-in 700ms ease-out;
   }
 
+  .gifts-counter.is-in-view .gifts-progress-fill::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 22%, #ffdbad66 50%, transparent 78%);
+    transform: translateX(-100%);
+    animation: gifts-progress-glint 900ms ease-in-out 5s;
+    pointer-events: none;
+    content: "";
+  }
+
   .gifts-counter.is-in-view .gifts-totals strong {
     animation: gifts-count-in 450ms ease-out;
   }
@@ -272,6 +283,11 @@
 @keyframes gifts-fill-in {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+@keyframes gifts-progress-glint {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
 
 @keyframes gifts-count-in {
