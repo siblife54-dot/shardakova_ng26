@@ -102,7 +102,7 @@
 .gifts-totals p span { display: block; margin-top: 4px; }
 
 .gifts-progress {
-  --fortune-progress: 62%;
+  --fortune-progress: 78.5%;
   position: relative;
   display: grid;
   place-items: center;
